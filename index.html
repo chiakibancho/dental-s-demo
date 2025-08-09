@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>◯◯歯科医院（仮）｜地域のかかりつけ歯科｜Web予約</title>
+  <meta name="description" content="地域の皆さまの口腔ケアを支える◯◯歯科医院（仮）。虫歯・歯周病・小児歯科・矯正・ホワイトニングに対応。Web予約・電話予約は24時間受付。" />
+  <style>
+    :root{
+      --brand:#1e7f5a; /* 予約ボタンの基調色（後で変更OK） */
+      --brand-acc:#ff7a00; /* セカンダリ強調色 */
+      --ink:#1a1a1a;
+      --muted:#6b7280;
+      --bg:#fff;
+      --card:#f8fafc;
+      --radius:16px;
+      --shadow:0 6px 24px rgba(0,0,0,.08);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);}
+    a{color:inherit;text-decoration:none}
+
+    /* Header */
+    .site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid #e5e7eb}
+    .container{max-width:1100px;margin:0 auto;padding:0 16px}
+    .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .brand-logo{width:36px;height:36px;border-radius:12px;background:var(--brand);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    .brand h1{font-size:16px;line-height:1.1;margin:0}
+    .cta{display:flex;gap:8px;align-items:center}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:12px;border:1px solid #e5e7eb;background:#fff;font-weight:600}
+    .btn--brand{background:var(--brand);color:#fff;border-color:var(--brand)}
+    .btn--ghost{background:#fff;color:var(--brand);border-color:var(--brand)}
+    .menu{display:none}
+    @media (min-width:920px){.menu{display:flex;gap:20px;color:var(--muted);}}
+
+    /* Hero */
+    .hero{position:relative}
+    .hero img{width:100%;height:54vh;object-fit:cover;filter:brightness(.9)}
+    .hero .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.25));}
+    .hero .lead{position:absolute;inset:0;display:flex;align-items:center}
+    .hero .lead-inner{color:#fff;max-width:1100px;margin:0 auto;padding:0 16px}
+    .hero h2{font-size:clamp(22px,4vw,36px);margin:0 0 10px}
+    .hero p{opacity:.95;margin:0 0 16px}
+    .hero .actions{display:flex;gap:10px}
+
+    /* Sections */
+    section{padding:56px 0;border-bottom:1px solid #e5e7eb}
+    h3{font-size:22px;margin:0 0 18px}
+    .kvs{display:grid;grid-template-columns:1fr;gap:16px}
+    @media (min-width:840px){.kvs{grid-template-columns:1fr 1fr}}
+    .card{background:var(--card);border:1px solid #e5e7eb;border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+    .grid-3{display:grid;grid-template-columns:1fr;gap:14px}
+    @media (min-width:780px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+    .pill{display:inline-flex;align-items:center;gap:8px;background:#eef2ff;color:#3730a3;font-weight:700;padding:6px 10px;border-radius:999px;font-size:12px}
+
+    /* List & news */
+    .menu-cards .item{background:#fff;border:1px solid #e5e7eb;border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+    .menu-cards img{width:100%;aspect-ratio:4/3;object-fit:cover}
+    .menu-cards .bd{padding:14px}
+    .news li{display:flex;gap:12px;padding:12px 0;border-bottom:1px dashed #e5e7eb}
+    .news time{min-width:86px;color:var(--muted)}
+
+    /* Access */
+    .access-wrap{display:grid;grid-template-columns:1fr;gap:16px}
+    @media (min-width:900px){.access-wrap{grid-template-columns:1.4fr .8fr}}
+    .map-embed, .form-embed{border:1px solid #e5e7eb;border-radius:var(--radius);overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+    .map-embed iframe, .form-embed iframe{width:100%;height:360px;border:0}
+
+    /* Footer */
+    footer{padding:28px 0;color:var(--muted)}
+    .footer-inner{display:grid;gap:10px}
+    @media (min-width:720px){.footer-inner{grid-template-columns:1fr auto;align-items:center}}
+
+    /* Sticky bottom bar on mobile */
+    .dock{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:60;background:#fff;border:1px solid #e5e7eb;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.12);display:flex;gap:10px;padding:8px 10px}
+    @media (min-width:920px){.dock{display:none}}
+
+    /* Small helpers */
+    .muted{color:var(--muted)}
+    .lead-note{font-size:14px;color:#fefefe;opacity:.9}
+  </style>
+</head>
+<body>
+  <!-- ================= Header ================= -->
+  <header class="site-header">
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-logo">歯</div>
+        <h1>◯◯歯科医院（仮）<span class="muted" style="font-weight:500">｜ 地域名</span></h1>
+      </div>
+      <nav class="menu" aria-label="サイト内メニュー">
+        <a href="#services">診療案内</a>
+        <a href="#doctor">医師紹介</a>
+        <a href="#first">初めての方へ</a>
+        <a href="#access">アクセス</a>
+        <a href="#reserve" class="pill">Web予約</a>
+      </nav>
+      <div class="cta">
+        <a class="btn btn--ghost" href="tel:000-000-0000">電話予約</a>
+        <a class="btn btn--brand" href="#reserve">Web予約</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- mobile quick dock -->
+  <div class="dock">
+    <a class="btn" href="tel:000-000-0000">電話</a>
+    <a class="btn btn--brand" href="#reserve">Web予約</a>
+  </div>
+
+  <!-- ================= Hero ================= -->
+  <section class="hero" id="home" aria-label="ファーストビュー">
+    <img src="https://images.unsplash.com/photo-1588771930290-88d5ef01f1a0?q=80&w=1600&auto=format&fit=crop" alt="院内の写真（仮）" />
+    <div class="overlay" aria-hidden="true"></div>
+    <div class="lead">
+      <div class="lead-inner">
+        <h2>地域の皆さまの“痛みに寄り添う”<br/>かかりつけ歯科</h2>
+        <p class="lead-note">平日19:00まで・土曜診療あり／駐車場◯台</p>
+        <div class="actions">
+          <a class="btn btn--brand" href="#reserve">Web予約</a>
+          <a class="btn" href="tel:000-000-0000">電話する</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KV: time & map mini ================= -->
+  <section aria-label="診療時間と概要">
+    <div class="container kvs">
+      <div class="card">
+        <h3>診療時間</h3>
+        <p class="muted">※祝日・学会等による変更は<a href="#news">お知らせ</a>をご確認ください</p>
+        <ul>
+          <li>平日 09:00–13:00 / 14:30–19:00</li>
+          <li>土曜 09:00–13:00 / 14:00–17:00</li>
+          <li>休診：日曜・祝日</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>所在地</h3>
+        <p>〒000-0000 地域名〇-〇-〇 ◯◯ビル1F</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <a class="btn" href="#access">地図を見る</a>
+          <a class="btn" href="tel:000-000-0000">電話する</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Services ================= -->
+  <section id="services" aria-label="診療案内">
+    <div class="container">
+      <h3>診療案内</h3>
+      <div class="grid-3 menu-cards">
+        <article class="item">
+          <img src="https://images.unsplash.com/photo-1606811971618-4487e5f3c63c?q=80&w=1200&auto=format&fit=crop" alt="虫歯・歯周治療（仮画像）"/>
+          <div class="bd">
+            <h4>一般歯科（虫歯・歯周病）</h4>
+            <p class="muted">痛みの少ない治療を心がけています。応急処置もご相談ください。</p>
+          </div>
+        </article>
+        <article class="item">
+          <img src="https://images.unsplash.com/photo-1606811857431-65a707e2ca4b?q=80&w=1200&auto=format&fit=crop" alt="小児歯科（仮画像）"/>
+          <div class="bd">
+            <h4>小児歯科</h4>
+            <p class="muted">まずは慣れるところから。やさしく、楽しく通える環境づくり。</p>
+          </div>
+        </article>
+        <article class="item">
+          <img src="https://images.unsplash.com/photo-1629909628303-ec3de9c0c108?q=80&w=1200&auto=format&fit=crop" alt="矯正・ホワイトニング（仮画像）"/>
+          <div class="bd">
+            <h4>矯正・ホワイトニング</h4>
+            <p class="muted">目立ちにくい装置やホームホワイトニングに対応しています。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Doctor ================= -->
+  <section id="doctor" aria-label="医師紹介">
+    <div class="container kvs">
+      <div class="card">
+        <h3>院長紹介</h3>
+        <p>院長 ◯◯ ◯◯ / 日本歯科医師会 / 所属学会（例）</p>
+        <p class="muted">方針：できるだけ“抜かない・削らない”。原因を探り、再発を防ぐ予防中心の診療。</p>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1559807717-66aea227c89a?q=80&w=1200&auto=format&fit=crop" alt="医師・スタッフ集合（仮画像）" style="width:100%;height:100%;object-fit:cover;border-radius:12px"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= First visit ================= -->
+  <section id="first" aria-label="初めての方へ">
+    <div class="container">
+      <h3>初めての方へ</h3>
+      <div class="grid-3">
+        <div class="card"><strong>1. 受付</strong><p class="muted">保険証をご提示ください。問診票はWebから事前入力可。</p></div>
+        <div class="card"><strong>2. 検査</strong><p class="muted">必要に応じてレントゲン撮影・歯周検査を行います。</p></div>
+        <div class="card"><strong>3. 説明・治療</strong><p class="muted">画像を使って分かりやすく説明。痛みが強い場合は応急処置を優先。</p></div>
+      </div>
+      <p class="muted" style="margin-top:10px">費用の目安：保険診療 初診◯◯円〜（症状・処置内容により異なります）</p>
+    </div>
+  </section>
+
+  <!-- ================= Access ================= -->
+  <section id="access" aria-label="アクセス">
+    <div class="container access-wrap">
+      <div>
+        <h3>アクセス</h3>
+        <div class="map-embed">
+          <!-- Googleマップ：後で医院の実URLに差し替え -->
+          <iframe title="Googleマップ（仮）" loading="lazy" allowfullscreen src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3240.9482126119485!2d139.76340347635363!3d35.68095927259188!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188bf8b4a5d8b1%3A0x2f9c4e9e9b1f!2z5pel5pys44CB5p2x5Lqs6YOo!5e0!3m2!1sja!2sjp!4v1700000000000"></iframe>
+        </div>
+      </div>
+      <aside class="card">
+        <p><strong>住所</strong><br>〒000-0000 地域名〇-〇-〇 ◯◯ビル1F</p>
+        <p><strong>電話</strong><br><a href="tel:000-000-0000">000-000-0000</a></p>
+        <p><strong>駐車場</strong><br>敷地内◯台／提携P◯◯分無料</p>
+        <p><strong>交通</strong><br>最寄駅から徒歩◯分／バス「◯◯」下車すぐ</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= Reserve ================= -->
+  <section id="reserve" aria-label="予約">
+    <div class="container">
+      <h3>Web予約 / 電話予約</h3>
+      <div class="kvs">
+        <div class="form-embed">
+          <!-- ▼ 予約SaaSの埋め込み枠：Airリザーブ/RESERVA等のコードをそのまま貼付け -->
+          <iframe title="予約フォーム（仮）" srcdoc="\
+            <style>body{font-family:Arial, sans-serif;padding:18px} .ph{border:2px dashed #d1d5db;border-radius:12px;padding:20px;text-align:center;color:#6b7280}</style>\
+            <div class='ph'>ここに予約SaaSの<em>埋め込みコード</em>を貼り付けます。<br/>（Airリザーブ/RESERVA/STORES予約 など）</div>\
+          "></iframe>
+        </div>
+        <div class="card">
+          <p><strong>お電話でのご予約</strong></p>
+          <p style="font-size:22px"><a href="tel:000-000-0000">000-000-0000</a></p>
+          <ul>
+            <li>当日・急患はお電話でご相談ください</li>
+            <li>キャンセルは前日までにご連絡ください</li>
+            <li>初診の方は10分前のご来院をお願いします</li>
+          </ul>
+          <a class="btn" href="#first">初めての方へ</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= News ================= -->
+  <section id="news" aria-label="お知らせ">
+    <div class="container">
+      <h3>お知らせ</h3>
+      <ul class="news">
+        <li><time>2025-08-01</time><span>夏季休診のお知らせ（◯/◯〜◯/◯）</span></li>
+        <li><time>2025-07-15</time><span>診療時間の一部変更について</span></li>
+        <li><time>2025-07-01</time><span>Web予約システムを導入しました</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= Gallery (optional) ================= -->
+  <section aria-label="院内の様子（ギャラリー）">
+    <div class="container grid-3">
+      <img class="card" src="https://images.unsplash.com/photo-1629909615043-cd2c0d6d6d2f?q=80&w=1200&auto=format&fit=crop" alt="院内写真A（仮）" />
+      <img class="card" src="https://images.unsplash.com/photo-1629909613654-27e078c6f3ee?q=80&w=1200&auto=format&fit=crop" alt="院内写真B（仮）" />
+      <img class="card" src="https://images.unsplash.com/photo-1629909663626-16c8f8d6df15?q=80&w=1200&auto=format&fit=crop" alt="院内写真C（仮）" />
+    </div>
+  </section>
+
+  <!-- ================= Footer ================= -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>◯◯歯科医院（仮）</strong><br>
+        〒000-0000 地域名〇-〇-〇 ◯◯ビル1F／TEL <a href="tel:000-000-0000">000-000-0000</a>
+      </div>
+      <div class="muted">© <span id="y"></span> ◯◯ Dental Clinic</div>
+    </div>
+  </footer>
+
+  <script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+
+  <!-- ▼ 実装・差し替えメモ（消してOK）
+    1) ロゴ・色：:rootの--brand/--brand-accを医院カラーへ
+    2) 画像：Unsplash等の仮URL → 本番写真に差し替え。ファイル名は page-section-xx.jpg 推奨
+    3) 電話番号・住所・診療時間：文言を本番値に
+    4) 予約：#reserve 内の iframe に各SaaSの埋め込みコードを貼付け
+    5) 速度最適化：本番ではWebP/AVIF化、画像のwidth/height指定、遅延読み込み追加
+    6) スキーマ：Dentist/FAQ/LocalBusiness構造化データは後追いで追加
+  -->
+</body>
+</html>
